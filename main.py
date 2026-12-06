@@ -10,6 +10,9 @@ LINE = "I dropped the production database. The good news: the restore is running
 
 
 def main():
+    # Gate guard (RULES.txt): entry text must be 1-280 chars, non-whitespace.
+    assert 1 <= len(LINE) <= 280, f"entry length {len(LINE)} out of 1-280"
+    assert LINE.strip(), "entry must not be only whitespace"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE + "\n")
